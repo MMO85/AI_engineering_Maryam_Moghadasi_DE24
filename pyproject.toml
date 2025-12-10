@@ -11,3 +11,6 @@ dependencies = [
     "pandas>=2.3.3",
     "scikit-learn>=1.7.2",
 ]
+
+[tool.uv.workspace]
+members = ["chatbot"]

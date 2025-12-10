@@ -135,6 +135,7 @@ celerybeat.pid
 *.sage.py
 
 # Environments
+chatbot/.env
 .env
 .envrc
 .venv
