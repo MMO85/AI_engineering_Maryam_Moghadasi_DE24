@@ -5,12 +5,16 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "azure-functions>=1.24.0",
     "fastapi>=0.124.2",
+    "google-genai>=1.52.0",
     "google-generativeai>=0.8.5",
     "ipykernel>=7.1.0",
     "lancedb>=0.25.3",
     "pandas>=2.3.3",
     "pydantic-ai>=1.29.0",
+    "python-dotenv>=1.2.1",
+    "sentence-transformers>=5.1.2",
     "streamlit>=1.52.1",
     "uvicorn>=0.38.0",
 ]

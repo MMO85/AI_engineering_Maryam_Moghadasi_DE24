@@ -1,0 +1,10 @@
+{
+  "proxies": {
+    "fastapi_rag": {
+      "matchCondition": {
+        "route": "/api/{*route}"
+      },
+      "backendUri": "http://localhost:8000/{route}"
+    }
+  }
+}
