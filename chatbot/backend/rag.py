@@ -11,12 +11,12 @@ from backend.data_models import RagResponse
 from backend.constants import VECTOR_DATABASE_PATH, LANCEDB_TABLE_NAME
 
 
-# --- اتصال به LanceDB و باز کردن جدول ---
+
 vector_db = lancedb.connect(uri=str(VECTOR_DATABASE_PATH))
 table = vector_db.open_table(LANCEDB_TABLE_NAME)
 
 
-# --- تعریف RAG Agent با PydanticAI ---
+#LLM
 rag_agent = Agent(
     model="google-gla:gemini-2.5-flash",
     retries=2,
@@ -67,11 +67,11 @@ def chat_once(question: str) -> RagResponse:
     Helper for FastAPI (sync).
     """
     result = rag_agent.run_sync(question)
-    # در نسخه فعلی PydanticAI، خروجی نهایی داخل output است
+   
     return result.output
 
 
-# تست دستی از ترمینال (اختیاری)
+
 if __name__ == "__main__":
     import sys
 

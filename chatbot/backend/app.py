@@ -12,7 +12,7 @@ from backend.rag import chat_once, RagResponse
 
 app = FastAPI(title="RAG YouTuber API",  root_path="/api")
 
-# CORS برای استریم‌لیت لوکال
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],

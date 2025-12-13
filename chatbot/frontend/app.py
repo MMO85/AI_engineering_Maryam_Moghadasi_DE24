@@ -15,23 +15,20 @@ if not BASE_URL:
     st.error("API request failed: FUNCTION_APP_BASE_URL is not set. مثال: https://<app>.azurewebsites.net")
     st.stop()
 
-# اگر کاربر فقط دامنه داد
 if not BASE_URL.startswith("http"):
     BASE_URL = "https://" + BASE_URL
 
-# تمیزکاری ورودی: اگر کاربر اشتباهی /api یا /fastapi_proxy یا /ask داده بود حذف کن
 BASE_URL = BASE_URL.rstrip("/")
 for suffix in ("/api", "/fastapi_proxy", "/ask"):
     if BASE_URL.endswith(suffix):
         BASE_URL = BASE_URL[: -len(suffix)].rstrip("/")
 
-# چون در host.json داری routePrefix:""  => هیچ /api نداریم
-# و در FastAPI endpoint واقعی /ask است
+
 API_URL = f"{BASE_URL}/ask"
 
 params = {}
 if API_CODE:
-    params["code"] = API_CODE  # برای AuthLevel.FUNCTION لازمه
+    params["code"] = API_CODE  
 
 # --- init chat history ---
 if "messages" not in st.session_state:
@@ -42,7 +39,7 @@ for msg in st.session_state.messages:
     with st.chat_message("user" if msg["role"] == "user" else "assistant"):
         st.markdown(msg["content"])
 
-# --- new input ---
+# --- new input --- by LLM
 question = st.chat_input("Ask the YouTuber a question about the videos:")
 if question:
     st.session_state.messages.append({"role": "user", "content": question})
@@ -70,7 +67,7 @@ if question:
                 if not answer_text:
                     answer_text = f"Unexpected response: {data}"
 
-                # برای وقتی RAG اضافه شد
+                
                 filename = data.get("filename")
                 filepath = data.get("filepath")
 

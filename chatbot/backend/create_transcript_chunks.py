@@ -6,14 +6,11 @@ import pandas as pd
 from backend.constants import TRANSCRIPTS_FOLDER, TRANSCRIPT_CHUNKS_PARQUET
 
 
-CHUNK_SIZE = 800     # تعداد کاراکتر هر تکه
-CHUNK_OVERLAP = 200  # مقدار هم‌پوشانی بین تکه‌ها
-
+CHUNK_SIZE = 800     
+CHUNK_OVERLAP = 200  
 
 def chunk_text(text: str, chunk_size: int = CHUNK_SIZE, overlap: int = CHUNK_OVERLAP) -> List[str]:
-    """
-    متن را به تکه‌های هم‌پوشان تقسیم می‌کند تا برای RAG مناسب باشد.
-    """
+ 
     text = text.strip()
     if not text:
         return []
@@ -29,7 +26,7 @@ def chunk_text(text: str, chunk_size: int = CHUNK_SIZE, overlap: int = CHUNK_OVE
             chunks.append(chunk)
         if end == n:
             break
-        start = end - overlap  # هم‌پوشانی
+        start = end - overlap  
     return chunks
 
 
@@ -37,18 +34,18 @@ def main() -> None:
     transcripts_dir = Path(TRANSCRIPTS_FOLDER)
 
     if not transcripts_dir.exists():
-        print(f"❌ Transcripts folder not found: {transcripts_dir}")
+        print(f" Transcripts folder not found: {transcripts_dir}")
         return
 
     rows = []
 
-    # هم فایل‌های .md و هم .txt را می‌خوانیم
+    
     md_files = sorted(transcripts_dir.glob("*.md"))
     txt_files = sorted(transcripts_dir.glob("*.txt"))
     all_files = md_files + txt_files
 
     if not all_files:
-        print(f"❌ No .md or .txt files found in {transcripts_dir}")
+        print(f" No .md or .txt files found in {transcripts_dir}")
         return
 
     for path in all_files:
@@ -69,13 +66,13 @@ def main() -> None:
                 "id": f"{video_id}_{idx}",
                 "video_id": video_id,
                 "chunk_index": idx,
-                "chunk_text": chunk,      # 👈 اسم ستون مطابق ingest_transcripts
+                "chunk_text": chunk,     
                 "source_file": str(path),
                 }
             )
 
     if not rows:
-        print("❌ No transcript chunks created – check your markdown files.")
+        print(" No transcript chunks created – check your markdown files.")
         return
 
     df = pd.DataFrame(rows)
@@ -83,7 +80,7 @@ def main() -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     df.to_parquet(out_path, index=False)
-    print(f"✅ Wrote {len(df)} chunks to {out_path}")
+    print(f" Wrote {len(df)} chunks to {out_path}")
 
 
 if __name__ == "__main__":

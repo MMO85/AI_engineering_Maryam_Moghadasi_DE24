@@ -2,8 +2,7 @@ from pydantic import BaseModel, Field
 from lancedb.embeddings import get_registry
 from lancedb.pydantic import LanceModel, Vector
 
-# ---------- تنظیم مدل امبدینگ Gemini ----------
-# این همون چیزیه که تو قبلاً نوشتی
+
 embedding_model = get_registry().get("gemini-text").create(
     name="gemini-embedding-001"
 )
@@ -16,10 +15,10 @@ class Article(LanceModel):
     filepath: str
     filename: str = Field(description="the stem of the file i.e. without the suffix")
 
-    # متن که از روی آن امبدینگ ساخته می‌شود
+
     content: str = embedding_model.SourceField()
 
-    # خود امبدینگ، به صورت خودکار توسط LanceDB ساخته می‌شود
+
     embedding: Vector(EMBEDDING_DIM) = embedding_model.VectorField()
 
 
