@@ -1,9 +1,11 @@
 # YouTuber RAG Chatbot 🎓
+This project was built to answer questions about YouTube lecture content in a reliable way.
+Instead of letting a language model guess answers, the system first searches the actual video transcripts and then generates a response based on that content.
 
-This project is a chatbot that answers questions based on a Youthuber lessons trancripts.
-The goal of the project is to demonstrate how Large Language Models
-(LLMs) can be safely combined with vector databases and serverless
-infrastructure to produce **grounded, trustworthy answers**.
+The user interacts with a simple Streamlit chat interface, which sends the question to a serverless backend API built with FastAPI and deployed on Azure Functions. The backend coordinates the request and passes it to the core RAG logic. Relevant transcript chunks are retrieved from a vector database (LanceDB), and the language model generates an answer guided by this retrieved information.
+
+Finally, the answer is returned to the frontend and displayed to the user.
+This approach ensures that answers are grounded in real data and demonstrates a clear end-to-end RAG pipeline.
 
 ------------------------------------------------------------------------
 
