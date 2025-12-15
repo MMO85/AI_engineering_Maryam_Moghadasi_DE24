@@ -57,7 +57,7 @@ if question:
                 )
 
                 if resp.status_code == 401:
-                    st.error("HTTP 401 (Unauthorized). FUNCTION_APP_API (code) را درست ست کن.")
+                    st.error("HTTP 401 (Unauthorized). FUNCTION_APP_API (code) ")
                     st.stop()
 
                 resp.raise_for_status()

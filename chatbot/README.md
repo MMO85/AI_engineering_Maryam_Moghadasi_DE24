@@ -38,6 +38,25 @@ infrastructure to produce **grounded, trustworthy answers**.
     LanceDB (Transcript Chunks)
 
 ------------------------------------------------------------------------
+## 🔗 How Things Are Connected
+
+The system is divided into three main layers, each with a clear responsibility.
+
+### Frontend (Streamlit)
+- Collects user questions via a chat interface
+- Sends HTTP requests to the backend API
+- Displays answers returned from the backend
+
+### Backend API (Azure Functions + FastAPI)
+- Receives questions from the frontend
+- Acts as a bridge between the UI and the RAG logic
+- Runs in a serverless environment and scales on demand
+
+### RAG Logic & Data Layer
+- Retrieves relevant transcript chunks from LanceDB using vector similarity search
+- Uses a language model to generate answers based only on retrieved content
+- Returns structured and grounded responses to the API layer
+
 
 
 ##  How to Run the Project
@@ -84,6 +103,11 @@ curl -X POST \
 ```
 
 ------------------------------------------------------------------------
+The project includes:
+- Streamlit chat interface showing user questions and answers
+- Azure Function deployed and accessible via HTTP endpoint
+- Repository structure demonstrating separation of concerns
+
 
 ## ⭐ Interesting Highlights of the Lab
 
